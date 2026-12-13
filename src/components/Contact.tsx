@@ -53,7 +53,7 @@ function RequiredField({
         maxLength: CONTACT_LIMITS[id],
         "aria-invalid": !!error,
         "aria-describedby": error ? errorId : undefined,
-        className: `${field} ${error ? "border-danger ring-1 ring-danger/60" : "border-line"}`,
+        className: `${field} ${error ? "border-danger ring-1 ring-danger/60" : "border-field-line"}`,
       })}
       {error && (
         <p id={errorId} className="mt-1.5 text-sm text-danger">
@@ -177,6 +177,7 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           <form
+            method="post"
             noValidate
             onSubmit={onSubmit}
             onInput={(e) => {
@@ -199,7 +200,7 @@ export function Contact() {
             <div aria-hidden="true" className="absolute -left-[9999px]">
               <label>
                 Leave this empty
-                <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+                <input type="text" name="leave_blank" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
 

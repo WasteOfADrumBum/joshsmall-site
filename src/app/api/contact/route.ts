@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   if (!body) return reply({ error: "Invalid request." }, 400);
 
   // Honeypot: pretend success so bots learn nothing.
-  if (typeof body.company === "string" && body.company.trim() !== "") {
+  if (typeof body.leave_blank === "string" && body.leave_blank.trim() !== "") {
     return reply({ ok: true });
   }
 

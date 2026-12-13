@@ -146,7 +146,7 @@ test("a filled honeypot looks successful to the bot but sends nothing", async ({
   const f = contactForm(page);
   const s = submission(runId(testInfo));
   await f.fill(s);
-  await f.form.locator('input[name="company"]').fill("Bot Inc", { force: true });
+  await f.form.locator('input[name="leave_blank"]').fill("Bot Inc", { force: true });
   await f.submit.click();
   await expect(f.status).toContainText("Your message was sent");
   expect(await sentTo(s.tag)).toHaveLength(0);

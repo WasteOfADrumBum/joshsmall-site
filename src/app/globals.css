@@ -6,6 +6,8 @@
   --fg: #f6f3ef;
   --muted: #b5b0ba;
   --line: #26262e;
+  /* Form field borders need 3:1 against the background (WCAG 1.4.11). */
+  --field-line: #706c7a;
   --accent: #ffb020;
   --accent-2: #ff5e62;
   --accent-3: #a855f7;
@@ -23,6 +25,7 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field-line: var(--field-line);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-3: var(--accent-3);
@@ -35,6 +38,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  /* Keeps anchored sections and focused items clear of the fixed header (WCAG 2.4.11). */
+  scroll-padding-top: 4rem;
 }
 
 body {

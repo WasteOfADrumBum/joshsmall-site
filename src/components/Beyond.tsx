@@ -233,7 +233,7 @@ function Static() {
 export function Beyond() {
   const pinned = usePinned();
   return (
-    <section id="beyond" aria-labelledby="beyond-title" className="scroll-mt-16">
+    <section id="beyond" aria-labelledby="beyond-title">
       {pinned ? <Pinned /> : <Static />}
     </section>
   );

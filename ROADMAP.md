@@ -4,9 +4,25 @@ Future work for onesmall.company after release 1.0. **Nothing here blocks the re
 
 Priority: **P1** do next, **P2** worthwhile, **P3** nice to have. No item may add tracking, a paid service or a billing change without the owner's decision.
 
+## Audit 2026-12-19: what it closed
+
+An AI-written audit on 2026-12-19 listed the items below. Each was checked against the code and GitHub before acting.
+
+| Item | Result |
+| --- | --- |
+| C1 custom 404 | Done in PR #68 (`src/app/not-found.tsx`) |
+| P1 avatar sprite | Partly done in PR #69 (603 KB to 480 KB; a split sheet is what is left) |
+| Docs drift (README versions, S4) | Done in this docs pull request |
+| S4 dependency upkeep | Done (Dependabot was already set up; marked below) |
+| O1 require CI before merging | Already done: the "Protect main" ruleset is active and requires **CI gate** (checked through the API) |
+| Security policy | Added in PR #70 (`SECURITY.md`); the owner still has to turn on private vulnerability reporting |
+| Q3 contact flake | Root cause found and fixed in PR #55; no recurrence since (details under Q3) |
+| S1 DMARC, O3 `www` | Still open; owner-only DNS and Vercel changes |
+
 ## Owner settings
 
-### O1. Require CI before merging to `main` (P2)
+### O1. Require CI before merging to `main` (P2), done
+- **Status:** done. On 2026-12-19 the GitHub API showed the "Protect main" ruleset active on the default branch with the same rules as `.github/rulesets/main.json`: pull request required, **CI gate** required with the branch up to date, no force pushes or deletion, no bypass list.
 - **Purpose:** CI runs on every PR, but nothing stops a merge while it is red.
 - **Scope:** import `.github/rulesets/main.json` at https://github.com/WasteOfADrumBum/joshsmall-site/settings/rules (New ruleset > Import). It requires pull requests and the **CI gate** check, blocks force pushes and deletion of `main`, and has no bypass list. Steps in `docs/ci/README.md`.
 - **Acceptance:** a PR with a failing CI gate cannot be merged; the "Report protection of main" job in Production verification passes.
@@ -70,8 +86,9 @@ Priority: **P1** do next, **P2** worthwhile, **P3** nice to have. No item may ad
 - **Acceptance:** each subdomain checked; header updated; preload submitted.
 - **Dependencies:** owners of the ui, cortex, task, photo and studio apps.
 
-### S4. Dependency upkeep (P2)
-- **Purpose:** patch and minor updates are waiting (`next` 16.4.4, `react` 19.3.1, `resend`, `motion`, `lucide-react`), and `npm audit` reports a dev-only `minimatch` advisory in the ESLint toolchain.
+### S4. Dependency upkeep (P2), done
+- **Status:** done. `.github/dependabot.yml` opens weekly grouped updates for npm and GitHub Actions with a 7-day cooldown; the waiting updates were taken (`next` is on 16.5), ESLint is on 10, and PR #62 cleared the `cross-spawn` and `minimatch` advisories. New updates arrive as Dependabot pull requests.
+- **Purpose (original):** patch and minor updates were waiting (`next` 16.4.4, `react` 19.3.1, `resend`, `motion`, `lucide-react`), and `npm audit` reported a dev-only `minimatch` advisory in the ESLint toolchain.
 - **Scope:** take the patch and minor updates; add Dependabot or Renovate for npm and GitHub Actions; move to ESLint 10 when `eslint-config-next` supports it.
 - **Acceptance:** CI green after each update; `npm audit` reports 0 advisories; lint output unchanged.
 - **Dependencies:** upstream `eslint-config-next` release for the advisory.
@@ -104,7 +121,8 @@ Priority: **P1** do next, **P2** worthwhile, **P3** nice to have. No item may ad
 - **Acceptance:** each status code (400, 403, 413, 415, 429, 502, 503, 200) covered.
 - **Dependencies:** none.
 
-### Q3. Contact success sometimes not shown in Firefox and WebKit (P2)
+### Q3. Contact success sometimes not shown in Firefox and WebKit (P2), fixed, awaiting the fifth clean run
+- **Findings (2026-12-19):** the trace artifacts have expired (14-day retention), so this comes from the job logs of every failed weekly run. The "API answered 200, form showed nothing" case was the double-click test: the second press landed after the first send had reset the form, failed validation on the empty fields and set the status back to idle, wiping the success message. PR #55 (merged 2026-11-19) fixed it in `Contact.tsx` with a `sending` ref checked before the first `await` and by ignoring the second click of a double-click (`event.detail > 1`). The other contact failures were the Firefox axe crash (also fixed in #55) and a single-click WebKit case seen on 2026-11-06 and 2026-11-11 only, before #55; its trace is gone, so its cause is not proven. Since #55: six weekly runs (scheduled 2026-11-23, 11-30, 12-07, 12-14 and two manual runs on 11-24) with no flaky or failed contact test in either browser. The 2026-11-23 failure was the WebKit section-refresh journey, fixed in #58. One more clean scheduled run (2026-12-21) meets the acceptance below.
 - **Purpose:** in the weekly full suite (two workers), one contact test per run in Firefox or WebKit sometimes saw the API answer 200 while the form showed neither success nor an error for 12 s. Retries pass, and the required CI subset has not hit it. It may be test load, or a real case where a visitor's message is sent but the form looks stuck.
 - **Scope:** download the `weekly-firefox` or `weekly-webkit` artifact of a failing run, read the trace of the failed attempt (network, console, DOM), then fix the cause in the form or the test.
 - **Acceptance:** five consecutive weekly runs with no flaky contact test in Firefox or WebKit.

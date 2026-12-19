@@ -8,17 +8,17 @@ Full-stack & AI engineer building production TypeScript/React/Node.js software w
 
 ## Tech stack
 
-- **Framework:** Next.js 16.4.3 (App Router), React 19.2.8
+- **Framework:** Next.js 16.5 (App Router), React 19.3 (exact versions in [package.json](./package.json))
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Motion & icons:** Motion, Lucide
 - **Email:** Resend (contact form)
 - **Hosting:** Vercel
-- **Quality:** ESLint, TypeScript, Prettier, Node's built-in test runner, Playwright with axe on the production build, CodeQL, and production checks after every deployment
+- **Quality:** ESLint, TypeScript, Prettier, Node's built-in test runner, Playwright with axe on the production build, CodeQL, Dependabot (npm and GitHub Actions), and production checks after every deployment
 
 ## Highlights
 
-- Server-rendered App Router site with generated `sitemap.xml` and `robots.txt` for clean indexing
+- Statically prerendered App Router site (regenerated daily) with generated `sitemap.xml` and `robots.txt` for clean indexing
 - Contact form that sends through Resend without exposing a personal email address
 - Responsive, accessible UI built with Tailwind and subtle motion
 - Showcases [TaskForge](https://task.onesmall.company) and other full-stack and AI work

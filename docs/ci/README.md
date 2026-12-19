@@ -26,6 +26,12 @@ current score are in [EVIDENCE.md](./EVIDENCE.md).
 | Workflow lint, workflow security and secret scan | actionlint (with shellcheck), zizmor, gitleaks over the full history | ~15 s |
 | **CI gate** | Checks the results above | ~5 s |
 
+**ModsPack release check** (`modspack.yml`) runs One Small ModsPack's deterministic gates (quality,
+security, privacy, accessibility, package) on every pull request and on `main`. It is in advisory
+mode (`modspack.config.json`): it writes its verdict to the job summary and the `modspack-reports`
+artifact and fails only when a check could not run at all, never on findings. It is not part of **CI gate**. Switch `mode` to `enforce` and make it
+required once its findings on this repository are clean. Locally: `npx modspack release-check`.
+
 Every browser job uploads the Playwright HTML report and, for failed tests, traces and screenshots, plus `test-results/server.log` and
 `test-results/environment.json` (commit, Node, Playwright and runner versions) for seven days.
 

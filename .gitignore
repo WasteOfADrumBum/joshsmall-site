@@ -48,3 +48,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright-report-prod/
+
+# ModsPack reports (CI uploads them as an artifact)
+.modspack/reports/

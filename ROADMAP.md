@@ -112,7 +112,8 @@ Priority: **P1** do next, **P2** worthwhile, **P3** nice to have. No item may ad
 
 ## Content
 
-### C1. Custom 404 page (P3)
+### C1. Custom 404 page (P3), done
+- **Status:** done in the custom 404 pull request (audit 2026-12-19): `src/app/not-found.tsx` sets its own title and description and drops the canonical; `e2e/journeys.spec.ts` and `e2e/a11y.spec.ts` check the 404 status, `noindex`, one `<title>`, no canonical, one h1, the link home and axe.
 - **Purpose:** unknown URLs show the default Next.js page, which inherits the home page's title and canonical, so it renders two `<title>` tags and a canonical pointing at `/`.
 - **Scope:** `not-found.tsx` with its own metadata and a link home, using existing styles.
 - **Acceptance:** 404 status kept, `noindex` kept, one `<title>`, no canonical to `/`, axe clean.

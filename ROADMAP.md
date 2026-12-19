@@ -95,7 +95,8 @@ An AI-written audit on 2026-12-19 listed the items below. Each was checked again
 
 ## Performance
 
-### P1. Lighter avatar sprite (P2)
+### P1. Lighter avatar sprite (P2), partly done
+- **Status (2026-12-19):** the sheet was re-encoded from 617 KB (603 KiB) to 480 KiB: WebP quality 75 at the slowest method, alpha kept lossless, same 1968×3160 grid. Side-by-side frames at 2× zoom look the same; PSNR against the old sheet is about 39 to 40 dB per frame. It already loads only after the page's `load` event and an idle callback (`whenIdle` in `src/components/portrait/SpriteAvatar.tsx`), so it never blocked first paint. The e2e cap is now 520 KB. Still open: total weight under 600 KB needs the sheet split (say, idle, run, wave and jump first; the drums, camera and waiting flourishes later), which changes how `SpriteAvatar` picks frames.
 - **Purpose:** the 617 KB sprite sheet is two thirds of page weight; full load on a slow connection is 6.7 s.
 - **Scope:** recompress or split the sheet, and load it only when the avatar is first shown.
 - **Acceptance:** total page weight under 600 KB; animation looks the same; LCP no worse than 2.2 s at 400 kbit/s.

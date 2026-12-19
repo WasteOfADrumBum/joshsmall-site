@@ -187,6 +187,22 @@ test.describe("case study pages", () => {
   });
 });
 
+test.describe("not-found page", () => {
+  test.use({
+    allowedProblems:
+      /^(http 404: GET \S+\/no-such-page|console\.error: Failed to load resource: the server responded with a status of 404)/,
+  });
+
+  test("passes axe with one h1, landmarks and a link home", async ({ page }) => {
+    await page.goto("/no-such-page");
+    expect(await axe(page)).toEqual([]);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "Back to the home page" })).toHaveAttribute("href", "/");
+  });
+});
+
 test.describe("structure", () => {
   test("landmarks, one h1 and no skipped heading levels", async ({ page }) => {
     await gotoHome(page);

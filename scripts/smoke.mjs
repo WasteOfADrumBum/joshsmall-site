@@ -170,10 +170,14 @@ await check("the Vercel alias redirects permanently to the canonical domain", as
   }
 });
 
-await check("unknown routes return 404 and are not indexed", async () => {
+await check("unknown routes return 404, are not indexed and do not claim the home page", async () => {
   const res = await get(`${SITE}/smoke-check-no-such-page`);
   assert(res.status === 404, `status ${res.status}`);
-  assert(/<meta name="robots" content="[^"]*noindex/.test(await res.text()), "404 page is indexable");
+  const html = await res.text();
+  assert(/<meta name="robots" content="[^"]*noindex/.test(html), "404 page is indexable");
+  const titles = html.match(/<title>/g)?.length ?? 0;
+  assert(titles === 1, `404 page has ${titles} <title> tags`);
+  assert(!/<link rel="canonical"/.test(html), "404 page has a canonical link");
 });
 
 await check("contact API validates without sending anything", async () => {

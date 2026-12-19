@@ -200,6 +200,8 @@ test.describe("case studies", () => {
 
     test("is a 404", async ({ page }) => {
       expect((await page.goto("/work/no-such-study"))?.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     });
   });
 });
@@ -213,9 +215,15 @@ test.describe("unknown routes", () => {
   test("show the not-found page with a 404 status @cross", async ({ page }) => {
     const res = await page.goto("/no-such-page");
     expect(res?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: /404|could not be found/i }).first()).toBeVisible();
-    // Not-found pages must not be indexed.
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+    // Not-found pages must not be indexed, have one title of their own and no canonical claiming "/".
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator("title")).toHaveCount(1);
+    await expect(page).toHaveTitle(`Page not found | ${profile.name}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await page.getByRole("link", { name: "Back to the home page" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   });
 
   test("unknown API paths return 404", async ({ request }) => {

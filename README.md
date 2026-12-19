@@ -65,6 +65,7 @@ Every pull request runs static checks, unit tests, the production build, browser
 - [Roadmap](./ROADMAP.md): future enhancements, kept separate from release blockers
 - [Release record](./docs/release/2026-11-portfolio-release.md) and [acceptance record](./docs/release/ACCEPTANCE.md) for release 1.0
 - [Project checkpoint](./.engineering/HANDOFF.md): current state for the next contributor
+- [Security policy](./SECURITY.md): how to report a vulnerability privately
 
 ## Contact
 

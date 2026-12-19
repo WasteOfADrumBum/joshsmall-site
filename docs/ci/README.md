@@ -69,9 +69,11 @@ SDK. The SDK reads `RESEND_BASE_URL`, which the test server points at
 - Production checks only send invalid requests, which the handler refuses before the provider.
 - Never set `RESEND_BASE_URL` in Vercel. If it were set, contact messages would go to that address.
 
-## Protect `main` (owner action)
+## Protect `main` (done)
 
-The repository is public, so rulesets are available on the free plan. Import the committed ruleset:
+Done: on 2026-12-19 the GitHub API showed the "Protect main" ruleset active with the same rules as the
+committed file. To recreate it (for example after a settings reset): the repository is public, so
+rulesets are available on the free plan. Import the committed ruleset:
 
 1. Open https://github.com/WasteOfADrumBum/joshsmall-site/settings/rules
 2. **New ruleset → Import a ruleset**, choose `.github/rulesets/main.json`, then **Create**.

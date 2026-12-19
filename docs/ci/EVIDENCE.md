@@ -179,7 +179,7 @@ Zero axe violations is not WCAG conformance.
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| JS/CSS/font/image weight | PASS | First-load budgets: JS 240 KB, CSS 16 KB, fonts 80 KB, images 100 KB (measured about 200/9/45/10 KB); deferred images capped at 650 KB |
+| JS/CSS/font/image weight | PASS | First-load budgets: JS 240 KB, CSS 16 KB, fonts 80 KB, images 100 KB (measured about 200/9/45/10 KB); deferred images capped at 520 KB (was 650 KB; the sprite sheet went from 603 KB to 480 KB on 2026-12-19) |
 | Responsive images | PASS | Portrait uses a source close to its displayed size |
 | Layout shift | PASS | CLS while fonts and animations load (Chromium) |
 | Third parties | PASS | Nothing loads from other origins |

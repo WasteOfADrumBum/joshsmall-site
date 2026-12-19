@@ -6,9 +6,10 @@ import { expect, gotoHome, test } from "./support/fixtures";
 // Deterministic budgets for the built home page. Sizes are compressed transfer sizes from the local
 // production server (gzip); Vercel serves brotli, which is smaller. Raise a budget only with a reason
 // recorded in docs/ci/EVIDENCE.md. Measured on 2026-11-05 at first load: JS 199 KB, CSS 9 KB, fonts 45 KB,
-// images 10 KB. The 603 KB chibi sprite sheet loads afterwards, when the portrait pops, and has its own cap.
+// images 10 KB. The chibi sprite sheet loads afterwards, when the portrait pops, and has its own cap. It was
+// re-encoded on 2026-12-19 from 603 KB to 480 KB (WebP quality 75, lossless alpha), so the cap came down too.
 const BUDGET_KB = { script: 240, stylesheet: 16, font: 80, image: 100 };
-const LARGEST_DEFERRED_IMAGE_KB = 650;
+const LARGEST_DEFERRED_IMAGE_KB = 520;
 const CANONICAL = "https://onesmall.company/";
 
 async function loadAndCollect(page: import("@playwright/test").Page, includeDeferred = true) {

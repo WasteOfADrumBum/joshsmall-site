@@ -51,9 +51,11 @@ async function settle(page: Page, selector: string) {
       // An entrance fade that has not started yet (its delay is still counting down, or the
       // in-view observer has not fired, as seen in WebKit and Firefox) sits at opacity 0 with no
       // running animation. Count such elements that are mostly on screen: until they start,
-      // the section is not at rest.
+      // the section is not at rest. Motion 15 renders a starting opacity of 0 as 0.001, so any
+      // opacity below 0.01 counts as not started. Recheck if Motion changes that placeholder again.
       const waiting = faded.filter((el) => {
-        if (el.style.opacity !== "0") return false;
+        const opacity = Number.parseFloat(el.style.opacity);
+        if (!(opacity < 0.01)) return false;
         const r = el.getBoundingClientRect();
         const visible = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
         return r.height > 0 && visible / Math.min(r.height, innerHeight) >= 0.5;

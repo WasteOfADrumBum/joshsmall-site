@@ -18,25 +18,25 @@
     "links": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-links.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.91.0",
     "motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "^6.42.0"
+    "resend": "^6.44.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-config-next": "16.5.1",
     "one-small-modspack": "^2.0.0",
-    "playwright-core": "1.65.2",
-    "prettier": "3.10.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

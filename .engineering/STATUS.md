@@ -1,40 +1,30 @@
-<!-- generated from .engineering/state.json (revision 14); edit state.json through a checkpoint, not this file -->
+<!-- generated from .engineering/state.json (revision 16); edit state.json through a checkpoint, not this file -->
 
 # personal-portfolio: development status
 
 All values are **agent-reported**, not independently verified. Check GitHub before relying on them.
 
-- Milestone: Portfolio release 1.0 (November 2026): complete and owner-approved in this repository; project in maintenance
+- Milestone: Portfolio 1.0 released and owner-approved; maintenance
 - Active task: none recorded
-- Branch: `cursor/green-production-and-weekly-1656` · PR #55
-- Recorded commit: `1925984` on `cursor/green-production-and-weekly-1656`
-- Last checkpoint: 2026-11-18T23:38:41Z by Cursor
+- Branch: `main`
+- Recorded commit: `6b8003c` on `main`
+- Last checkpoint: 2026-12-28T17:36:37Z by Claude Code (Claude Duet)
 
 ## Next action
 
-Joshua Small reviews PR #55 (production and weekly workflow fixes) and decides whether to merge. Do not merge from an agent session. Issue #54 stays open until someone closes it; a passing scheduled run does not close it. After that: resume PDF and profile.resumeUrl, verified impact numbers, then the remaining ROADMAP Q3 acceptance of five consecutive weekly runs.
+Merge the Dependabot PRs once CI gate is green. Otherwise maintenance only: no redesign without Joshua Small.
 
 ## Completed
 
-- PR #33 (mobile hero fixes) merged on GitHub; the revision 8 record still listed it as open
-- PR #34: Playwright suite on next start (journeys, contact path through the real handler with a local Resend stand-in, axe and WCAG behaviour checks, performance and SEO budgets); Firefox and WebKit for @cross tests
-- PR #34: CI gate aggregate job, SHA-pinned actions, actionlint, zizmor, gitleaks, CodeQL, Dependabot with cooldown
-- PR #34: production.yml verifies production after each Vercel production deployment, every 6 hours and by hand; failures open a production-check issue; weekly.yml runs the full cross-browser suite, link checks and Lighthouse trends
-- PR #34: app fixes found by tests: contact input types and lengths, body byte cap, provider timeout, no-store, Escape focus in the mobile menu, hero Pause pill contrast, X-Build-Commit header
-- Independent review agent: 3 material and 11 minor findings; material ones fixed (axe animation wait, deployment_status comment, rename-safe docs-only check)
-- docs/ci/README.md (pipeline, local commands, owner settings, rollback, exceptions) and docs/ci/EVIDENCE.md (requirements, evidence, score 81/100)
-- PR #34 merged as 31724b15b9c6bbe62bb1f159829823d18983dd8d (2026-11-06 05:27 UTC) after all checks passed on c29f096; production verification passed from the deployment_status event at 05:28 UTC with production serving 31724b1
-- Notification path checked with a dry run (impossible expected commit): verification failed as intended and the notify job printed the issue it would open; no issue created
-- PR #40: browser jobs on ubuntu-24.04; Chromium skips optional apt fonts when it already launches
-- PR #40: Reveal measures visibility on an unmoving box (fixes endless flicker at viewport edges, found by the weekly Firefox/WebKit axe sweep); rate-limit test waits for each response; contact success waits 12 s
-- PR #40 merged on GitHub as da1d23d (2026-11-06); the revision 11 record still listed it as open
-- PR #46 (owner-requested content pass, 2026-11-12): sections reordered so About and Projects follow the hero and Why it matters and Human side follow Process; projects reordered with OneSmallUI first; AI skills list cut to three; optional resume link in the hero, hidden until profile.resumeUrl is set. Squash-merged as 1d5793b
-- Professional experience uses completed years via completeYearsSince (19+ through 2026, 20+ from 1 Jan 2027). The homepage stays static with the existing daily revalidate of 86400 seconds.
-- Production verification skips optional apt fonts when Chromium already launches. Firefox and WebKit install libraries without those fonts. Firefox axe no longer reads the native ariaLabelledByElements getter. A second click in one gesture does not submit the contact form. WebKit header rewriting ignores an already-disposed response and still forwards the compressed body.
+- PR #55 (production and weekly workflow fixes) merged 2026-11-19; issue #54 closed
+- Dec 2026 audit PRs #66 to #70, #72, #73 merged (404 page, smaller sprite, SECURITY.md, docs sync, checkpoint freshness check)
+- PR #76 (2026-12-22): axe settle wait fixed after the Motion 15 upgrade (weekly WebKit flake)
+- PR #77 (2026-12-26): product, design and threat model docs plus a verify skill
+- PR #82 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added
 
 ## In progress
 
-_none recorded_
+- Dependabot PRs #78 (actions) and #79 (minor and patch) open
 
 ## Tests (agent-reported)
 

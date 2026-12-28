@@ -33,12 +33,12 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "A task manager I started before AI coding tools existed, revived with AI agents and grown into a personal operations platform, one reviewed ticket at a time.",
     role: "Solo owner: product, architecture, review and release decisions. ChatGPT, Codex and Claude Code do much of the implementation inside a delivery process I set.",
-    status: "Live. Phases 1 and 2 are complete; the core of Phases 3 to 7 is shipped; Phase 8 is planned.",
+    status: "Live, v1.0.0 released. Phases 1 and 2 are complete; the core of Phases 3 to 7 is shipped; Phase 8 is planned.",
     stack: [
       "React 19",
       "TypeScript",
       "Vite",
-      "Chakra UI",
+      "OneSmallUI",
       "Redux Toolkit",
       "Node.js",
       "Express 5",
@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "How the work gets done",
         body: [
-          "Every change follows the same path: a Jira ticket, a branch, tests, an independent review, a pull request, CI, a merge, then a check that the live client and API are serving the merged commit before the ticket is closed. A green deploy alone doesn't count; the served build identity has to match.",
+          "Every change follows the same path: a tracked ticket, a branch, tests, an independent review, a pull request, CI, a merge, then a check that the live client and API are serving the merged commit before the ticket is closed. A green deploy alone doesn't count; the served build identity has to match.",
           "AI agents write much of the code, so the process is what keeps quality consistent. The roadmap is the source of truth, and nothing is marked complete until it is built and validated.",
         ],
       },
@@ -71,6 +71,8 @@ export const caseStudies: CaseStudy[] = [
         points: [
           "Accounts with bcrypt-hashed passwords and signed JWTs; every task, project and agent query is scoped to its owner, with tests for cross-owner access",
           "Tasks, projects, search and filters, plus a Command Center with today's priorities, at-risk projects and agent activity",
+          "A Try the demo button that opens a private, throwaway account with sample data for two hours, then deletes it",
+          "AI drafts from your choice of engine: labeled simulation, a free hosted tier, your own Claude, ChatGPT, Gemini, Grok or Muse key (stored encrypted with AES-256-GCM, or kept in the tab only), or a local Ollama model your browser runs",
           "An agent registry where agents propose drafts, and a person approves or rejects each one; approval is recorded in an audit trail, and assignment alone runs nothing",
           "Private notes and documents with keyword search and Ask TaskForge, which answers with exact citations; local embeddings run through Ollama",
           "Guided daily and weekly reviews, progress analytics from real completion times, and goals",
@@ -81,7 +83,8 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Decisions that mattered",
         points: [
-          "AI goes through a provider abstraction that is off by default; production inference stays disabled, and local models run on the owner's machine",
+          "Every AI engine goes through one provider abstraction, with the same permission, audit and approval checks; the site's own hosted tier is free-tier only and rate limited per account, so it can't run up a bill",
+          "The interface moved from Chakra UI to OneSmallUI, my own accessible React component library (WCAG 2.2 AA)",
           "Rule-based features are labeled as rule-based, so nothing pretends to be AI",
           "Agents only ever produce drafts and proposals; a human decision is the only thing that changes data",
           "Tests run at three levels: unit tests, real MongoDB and API tests, and Chromium browser flows",

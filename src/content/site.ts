@@ -446,7 +446,7 @@ export const process = {
     {
       icon: "refresh" as const,
       title: "Modernize old",
-      body: "At Juvare I modernize enterprise software used in emergency management. On my own time, TaskForge started before AI tools existed; I revived it with ChatGPT and Codex and took it to production.",
+      body: "At Juvare I modernize enterprise software used in emergency management. On my own time, TaskForge started before AI tools existed; I revived it with ChatGPT, Codex and Claude Code and took it to production.",
     },
   ],
   principlesTitle: "My ground rules",

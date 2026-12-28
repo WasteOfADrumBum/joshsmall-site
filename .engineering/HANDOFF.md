@@ -1,30 +1,28 @@
-<!-- generated from .engineering/state.json (revision 14) -->
+<!-- generated from .engineering/state.json (revision 15) -->
 
 # Handoff: personal-portfolio
 
 Read this, then **verify against GitHub** (branch head, open PRs, CI) before continuing. Nothing below is independently verified.
 
-- Checkpoint: revision 14, `ci-workflows-green-2026-11-18`, 2026-11-18T23:38:41Z by Cursor (grok-4.7)
+- Checkpoint: revision 15, `handoff-refresh-2026-12-28`, 2026-12-28T16:14:09Z by Claude Code (claude-opus-5-5)
 - Written by: a local edit that the agent then pushed; confirm the branch head matches
 - Uncommitted work outside this checkpoint: **none**
 
 ## Continue with
 
-PR #55 is open for Joshua Small to review. Do not merge. Production verification and the weekly suite were green on 1925984. The run URLs are in verification.testsRun. The checkpoint commit removes the temporary pull_request triggers used only because this session could not dispatch workflows. Issue #54 will not close itself on the next passing scheduled run. Next: owner review of PR #55, then the resume PDF, impact numbers, and the remaining ROADMAP Q3 five-run acceptance.
+Trust GitHub over this file. Context docs: docs/PRODUCT.md, docs/DESIGN.md, docs/SECURITY.md (threat model), .claude/skills/verify/SKILL.md. Protect main ruleset is active (checked 2026-12-28). Release approval and DNS stay with Joshua Small.
 
 ## Unfinished
 
-- PR #55 (production and weekly workflow fixes) is open for Joshua Small to review; do not merge from an agent session
-- Issue #54 stays open; the production workflow does not close it when a run passes
-- Resume PDF and profile.resumeUrl (owner supplies the file)
-- Verified impact numbers for the page (owner supplies)
-- ROADMAP Q3 acceptance is still five consecutive weekly runs. The double-click path that cleared a successful send was fixed on this branch
-- Owner settings: ruleset import for main; Vercel Deployment Checks
-- Hub registry gates for personal-portfolio need Joshua Small's own verify:record passes; hub approval follows
+- Owner: DMARC record for onesmall.company and the www decision (DNS, ROADMAP S1 and O3)
+- Owner: confirm the Resend key only sends for onesmall.company (O4)
+- Owner: Vercel Deployment Checks so production waits for CI gate (docs/ci/README.md)
+- Owner: resume PDF for profile.resumeUrl, if wanted
+- ROADMAP Q3: five consecutive clean weekly runs still to observe
 
 ## Blockers
 
-- Branch protection and Vercel Deployment Checks need the owner (no write access to rulesets or Vercel settings from this session)
+_none recorded_
 
 ## Decisions
 
@@ -38,6 +36,8 @@ PR #55 is open for Joshua Small to review. Do not merge. Production verification
 - [agent] Chromium CI job skips install-deps' optional fallback-font packages when a real Chromium launch already works; full install-deps runs otherwise (documented exception in docs/ci/README.md)
 - [agent] Browser-running jobs pinned to ubuntu-24.04 (Playwright-supported); ubuntu-latest 26.04 apt mirror stalled browser package installs
 - [agent] Professional experience counts completed years with completeYearsSince. The homepage stays prerendered; the existing daily revalidate (86400s) regenerates the server-rendered count. The browser does not recompute it.
+- [agent] Chromium, Firefox and WebKit jobs skip the optional apt fallback fonts. A browser that already launches does not run apt. Otherwise libraries are installed from archive.ubuntu.com, and full install-deps remains if launch still fails.
+- [agent] Firefox tests resolve a set aria-labelledby without the native reflected getter. Playwright 1.65 Firefox build 1572 crashes when that property is read from both worlds. Axe rules are unchanged.
 
 ## Constraints
 
@@ -48,6 +48,5 @@ PR #55 is open for Joshua Small to review. Do not merge. Production verification
 
 ## Unresolved decisions
 
-- Hub registry approval for personal-portfolio stays pending until Joshua Small records his own verify:record passes for all ten gates (hub validator: approval needs releaseStatus verified, which needs every gate verified)
-- Protecting main (ruleset import) and Vercel Deployment Checks are owner settings this session cannot change; see docs/ci/README.md
-- Firefox/WebKit contact flake in the weekly suite (ROADMAP Q3): API answered 200 but the form showed nothing for 12 s; cause unknown (test load or real UI issue)
+- DMARC and www decision (owner DNS)
+- Vercel Deployment Checks on or off (owner, dashboard only)

@@ -1,4 +1,4 @@
-<!-- generated from .engineering/state.json (revision 17); edit state.json through a checkpoint, not this file -->
+<!-- generated from .engineering/state.json (revision 18); edit state.json through a checkpoint, not this file -->
 
 # personal-portfolio: development status
 
@@ -6,9 +6,9 @@ All values are **agent-reported**, not independently verified. Check GitHub befo
 
 - Milestone: Portfolio 1.0 released and owner-approved; maintenance
 - Active task: none recorded
-- Branch: `main`
-- Recorded commit: `ea2ec4b` on `main`
-- Last checkpoint: 2026-12-30T02:11:03Z by Claude Code (Claude Duet)
+- Branch: `claude/prevention`
+- Recorded commit: `63eb199` on `claude/prevention`
+- Last checkpoint: 2026-12-30T18:14:05Z by Claude Code (Claude Duet)
 
 ## Next action
 
@@ -22,6 +22,7 @@ Merge the Dependabot PRs once CI gate is green. Otherwise maintenance only: no r
 - PR #77 (2026-12-26): product, design and threat model docs plus a verify skill
 - PR #82 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added
 - PR #83 (2026-12-30): semver 6.3.2 in the lockfile (GHSA-rfgr-cjwv-66j6, dev-only via eslint-config-next)
+- PR #84 (2026-12-30): Dependabot auto-merge for non-major updates once required checks pass (One Small Engineering docs/pr-watch.md)
 
 ## In progress
 

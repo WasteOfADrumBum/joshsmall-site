@@ -8,3 +8,4 @@ One line per pull request, oldest first: `- <date, UTC> | <#PR or branch> | <age
 
 - 2026-12-28 | #82 | claude-duet: made | adopt AI provenance (ai-standards 1.3.0): agent instructions, PR template, this ledger and an advisory check
 - 2026-12-30 | #83 | claude-duet: made | semver 6.3.2 clears GHSA-rfgr-cjwv-66j6 (ReDoS, dev tooling only)
+- 2026-12-30 | #84 | claude-duet: made | prevention: Dependabot auto-merge for non-major updates once required checks pass

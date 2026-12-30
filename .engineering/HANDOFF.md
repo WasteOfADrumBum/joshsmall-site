@@ -1,10 +1,10 @@
-<!-- generated from .engineering/state.json (revision 17) -->
+<!-- generated from .engineering/state.json (revision 18) -->
 
 # Handoff: personal-portfolio
 
 Read this, then **verify against GitHub** (branch head, open PRs, CI) before continuing. Nothing below is independently verified.
 
-- Checkpoint: revision 17, `semver-2026-12-30`, 2026-12-30T02:11:03Z by Claude Code (Claude Duet)
+- Checkpoint: revision 18, `prevention-2026-12-30`, 2026-12-30T18:14:05Z by Claude Code (Claude Duet)
 - Written by: a local edit that the agent then pushed; confirm the branch head matches
 - Uncommitted work outside this checkpoint: **none**
 

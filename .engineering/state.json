@@ -1,19 +1,19 @@
 {
   "stateVersion": 1,
-  "revision": 17,
-  "checkpointId": "semver-2026-12-30",
+  "revision": 18,
+  "checkpointId": "prevention-2026-12-30",
   "projectId": "personal-portfolio",
   "repository": "https://github.com/WasteOfADrumBum/joshsmall-site",
   "hub": "https://github.com/WasteOfADrumBum/one-small-engineering",
   "recorded": {
-    "branch": "main",
-    "commit": "ea2ec4bb2ca96258fab2e09f39d338fb2ccd1678",
-    "recordedAt": "2026-12-30T02:11:03Z"
+    "branch": "claude/prevention",
+    "commit": "63eb19945fd28b5ffbe49c5c9d9dbe3ae027b758",
+    "recordedAt": "2026-12-30T18:14:05Z"
   },
   "development": {
     "milestone": "Portfolio 1.0 released and owner-approved; maintenance",
     "activeTask": null,
-    "workingBranch": "main",
+    "workingBranch": "claude/prevention",
     "activePr": null,
     "lastCompleted": [
       "PR #55 (production and weekly workflow fixes) merged 2026-11-19; issue #54 closed",
@@ -21,7 +21,8 @@
       "PR #76 (2026-12-22): axe settle wait fixed after the Motion 15 upgrade (weekly WebKit flake)",
       "PR #77 (2026-12-26): product, design and threat model docs plus a verify skill",
       "PR #82 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added",
-      "PR #83 (2026-12-30): semver 6.3.2 in the lockfile (GHSA-rfgr-cjwv-66j6, dev-only via eslint-config-next)"
+      "PR #83 (2026-12-30): semver 6.3.2 in the lockfile (GHSA-rfgr-cjwv-66j6, dev-only via eslint-config-next)",
+      "PR #84 (2026-12-30): Dependabot auto-merge for non-major updates once required checks pass (One Small Engineering docs/pr-watch.md)"
     ],
     "inProgress": [
       "Dependabot PRs #78 (actions) and #79 (minor and patch) open"
@@ -153,7 +154,7 @@
       "tool": "Claude Code (Claude Duet)",
       "model": null
     },
-    "checkpointedAt": "2026-12-30T02:11:03Z",
+    "checkpointedAt": "2026-12-30T18:14:05Z",
     "unfinished": [
       "Owner: DMARC record for onesmall.company and the www decision (DNS, ROADMAP S1 and O3)",
       "Owner: confirm the Resend key only sends for onesmall.company (O4)",

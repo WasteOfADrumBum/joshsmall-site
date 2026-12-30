@@ -1,14 +1,14 @@
 {
   "stateVersion": 1,
-  "revision": 16,
-  "checkpointId": "provenance-2026-12-28",
+  "revision": 17,
+  "checkpointId": "semver-2026-12-30",
   "projectId": "personal-portfolio",
   "repository": "https://github.com/WasteOfADrumBum/joshsmall-site",
   "hub": "https://github.com/WasteOfADrumBum/one-small-engineering",
   "recorded": {
     "branch": "main",
-    "commit": "6b8003ccda7c4bcc0b0de7c4452e32fc7b5ad70b",
-    "recordedAt": "2026-12-28T17:36:37Z"
+    "commit": "ea2ec4bb2ca96258fab2e09f39d338fb2ccd1678",
+    "recordedAt": "2026-12-30T02:11:03Z"
   },
   "development": {
     "milestone": "Portfolio 1.0 released and owner-approved; maintenance",
@@ -20,7 +20,8 @@
       "Dec 2026 audit PRs #66 to #70, #72, #73 merged (404 page, smaller sprite, SECURITY.md, docs sync, checkpoint freshness check)",
       "PR #76 (2026-12-22): axe settle wait fixed after the Motion 15 upgrade (weekly WebKit flake)",
       "PR #77 (2026-12-26): product, design and threat model docs plus a verify skill",
-      "PR #82 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added"
+      "PR #82 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added",
+      "PR #83 (2026-12-30): semver 6.3.2 in the lockfile (GHSA-rfgr-cjwv-66j6, dev-only via eslint-config-next)"
     ],
     "inProgress": [
       "Dependabot PRs #78 (actions) and #79 (minor and patch) open"
@@ -128,165 +129,11 @@
   "verification": {
     "testsRun": [
       {
-        "command": "GitHub CI ci.yml on main",
-        "result": "pass",
-        "commit": "1435e75e68df31edd52abb168d7b082844ba3e04",
-        "at": "2026-11-02T19:00:00Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/41499128342"
-      },
-      {
-        "command": "Production smoke check (production-smoke.yml)",
-        "result": "pass",
-        "commit": "1435e75e68df31edd52abb168d7b082844ba3e04",
-        "at": "2026-11-02T19:00:00Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/41499238148"
-      },
-      {
-        "command": "GitHub CI ci.yml on main",
-        "result": "pass",
-        "commit": "829ffc8f2370d3e84cdd2e6f01d04dbf3a4db762",
-        "at": "2026-11-02T19:11:50Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/41507393519"
-      },
-      {
-        "command": "npm run typecheck && eslint src/components/Hero.tsx && npm test && npm run build",
-        "result": "pass",
-        "commit": "26e0854243a1867869ec07fd1b242d8c35ac212c",
-        "at": "2026-11-03T22:50:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "Playwright scroll check at 390x844: toggle bottom vs intro top at scroll 0/300/500/700",
-        "result": "pass",
-        "commit": "26e0854243a1867869ec07fd1b242d8c35ac212c",
-        "at": "2026-11-03T22:50:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "eslint src/components/Hero.tsx && npm run build; Playwright 390x844 pixel sample across hero bottom edge",
-        "result": "pass",
-        "commit": "273ad8b2166a5d1965df3aebd9f46b05f8d2ea0d",
-        "at": "2026-11-03T23:00:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "npm test (67), lint, typecheck, CI=1 playwright test --project=chromium (61 passed, 1 skipped)",
-        "result": "pass",
-        "commit": "7ecb257f0837d377d3441d84c8a39b0d12948a6b",
-        "at": "2026-11-06T00:47:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "GitHub CI ci.yml on PR #34 head (Chromium job rerun after an apt stall)",
-        "result": "pass",
-        "commit": "c29f096213dba74ca223fce9a045b7563f910f55",
-        "at": "2026-11-06T05:26:58Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42142405076"
-      },
-      {
-        "command": "production.yml from deployment_status after merging PR #34 (8/8 HTTP checks, 6/6 browser checks)",
-        "result": "pass",
-        "commit": "31724b15b9c6bbe62bb1f159829823d18983dd8d",
-        "at": "2026-11-06T05:28:36Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42168559834"
-      },
-      {
-        "command": "GitHub CI ci.yml push on main",
-        "result": "fail",
-        "commit": "31724b15b9c6bbe62bb1f159829823d18983dd8d",
-        "at": "2026-11-06T05:34:10Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42168525354"
-      },
-      {
-        "command": "production.yml workflow_dispatch expect_sha=0x40 notify_dry_run=true (failure path and notify dry run)",
-        "result": "pass",
-        "commit": "31724b15b9c6bbe62bb1f159829823d18983dd8d",
-        "at": "2026-11-06T05:36:10Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42169367974"
-      },
-      {
-        "command": "weekly.yml full suite by hand on main (Firefox and WebKit axe sweeps never settled on #human-side; contact flakes)",
-        "result": "fail",
-        "commit": "31724b15b9c6bbe62bb1f159829823d18983dd8d",
-        "at": "2026-11-06T05:41:37Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42169371336"
-      },
-      {
-        "command": "weekly.yml on PR #40 after the Reveal fix (axe passes in Firefox and WebKit; Firefox fully green on 73ce25c)",
-        "result": "pass",
-        "commit": "73ce25cf30257bd6b70067e9fac785fe2eb33562",
-        "at": "2026-11-06T06:14:20Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42172620976"
-      },
-      {
-        "command": "weekly.yml on PR #40 head 848004f (one flaky contact test each in Firefox and WebKit, passed on retry; failOnFlakyTests fails the run)",
-        "result": "fail",
-        "commit": "848004f7e93acde9f5f0ce4e8968ad5f91f48213",
-        "at": "2026-11-06T06:30:00Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42173298654"
-      },
-      {
-        "command": "GitHub CI ci.yml on PR #40 head 848004f (ubuntu-24.04 browser jobs)",
-        "result": "pass",
-        "commit": "848004f7e93acde9f5f0ce4e8968ad5f91f48213",
-        "at": "2026-11-06T06:30:00Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/42173303901"
-      },
-      {
-        "command": "local: npm test (67), eslint, tsc, format:check, CI=1 playwright test --project=chromium (61 passed, 1 skipped)",
-        "result": "pass",
-        "commit": "8517ef2496e71732cb5f8530c31d14d844df78ed",
-        "at": "2026-11-06T06:00:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "local on 168ef29: eslint, typecheck, node --test src/lib (67), next build; Playwright not run locally (browser not installed)",
+        "command": "npm audit && npm run lint && npm test",
         "result": "pass",
         "commit": null,
-        "at": "2026-11-12T17:31:00Z",
+        "at": "2026-12-30T02:11:03Z",
         "ciRunUrl": null
-      },
-      {
-        "command": "GitHub CI on PR #46 head 168ef29: CI gate, Chromium, Firefox and WebKit browser tests, CodeQL, checkpoint contract",
-        "result": "pass",
-        "commit": null,
-        "at": "2026-11-12T17:36:00Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/43270591814"
-      },
-      {
-        "command": "production.yml on deployment_status for 1d5793b; agent also read X-Build-Commit and the section order from https://onesmall.company/",
-        "result": "pass",
-        "commit": "1d5793ba617a7903b4062d1431fdd3301d2e1027",
-        "at": "2026-11-12T17:40:00Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "npm run lint && npm run typecheck && npm test (68) && npm run build; Playwright /#about on local next start",
-        "result": "pass",
-        "commit": "3eaef022a7ca79c27d8dadb1b13b11b10346783b",
-        "at": "2026-11-14T15:48:30Z",
-        "ciRunUrl": null
-      },
-      {
-        "command": "production.yml pull_request on the branch (install step a few seconds, then live-site browser checks)",
-        "result": "pass",
-        "commit": "19259840ba884f58ae8751a0a99adb3df95a0bee",
-        "at": "2026-11-18T23:33:16Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/44421641072"
-      },
-      {
-        "command": "weekly.yml pull_request on the branch (Firefox suite, WebKit suite, links, Lighthouse)",
-        "result": "pass",
-        "commit": "19259840ba884f58ae8751a0a99adb3df95a0bee",
-        "at": "2026-11-18T23:37:05Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/44421640942"
-      },
-      {
-        "command": "GitHub CI ci.yml on PR #55 head 1925984",
-        "result": "pass",
-        "commit": "19259840ba884f58ae8751a0a99adb3df95a0bee",
-        "at": "2026-11-18T23:35:49Z",
-        "ciRunUrl": "https://github.com/WasteOfADrumBum/joshsmall-site/actions/runs/44421641268"
       }
     ],
     "unverifiedChanges": [
@@ -306,7 +153,7 @@
       "tool": "Claude Code (Claude Duet)",
       "model": null
     },
-    "checkpointedAt": "2026-12-28T17:36:37Z",
+    "checkpointedAt": "2026-12-30T02:11:03Z",
     "unfinished": [
       "Owner: DMARC record for onesmall.company and the www decision (DNS, ROADMAP S1 and O3)",
       "Owner: confirm the Resend key only sends for onesmall.company (O4)",
